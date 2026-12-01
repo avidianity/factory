@@ -73,12 +73,13 @@ Role: default recommended tool for structural code checks, reverse-dependency lo
 
 | Tool | How |
 | ---- | --- |
-| `codeint` (`avidianity/codeint`, version `0.8.0` checked) | Run `codeint init --adopt` to onboard an existing repository with `.codeint/ratchet.json` and `.codeint/baseline.json`, `codeint check` for full scans, `codeint diff <base>` for pull-request regression gates, `codeint impact --changed <base>` for reverse-dependency blast radius, `codeint guard <path>` for architectural boundary checks, and `codeint doctor` for offline diagnostics. Run without a global install via `npx codeint check`, or install the standalone binary from the GitHub release. |
+| `codeint` (`avidianity/codeint`, version `0.10.3` checked) | Run `codeint init --adopt` to onboard an existing repository with `.codeint/ratchet.json` and `.codeint/baseline.json`, `codeint check` for full scans, `codeint diff <base>` for pull-request regression gates, `codeint impact --changed <base>` for reverse-dependency blast radius, `codeint guard <path>` for architectural boundary checks, and `codeint doctor` for offline diagnostics. Run without a global install via `npx codeint check`, or install the standalone binary from the GitHub release. |
 
 Recommended check-spec coverage with `codeint`:
 
 - [no-duplicate-code](../checks/no-duplicate-code.md): `codeint check` and `codeint diff <base>` measure normalized token and syntax-tree Duplication with baseline and ratchet support.
 - [risk-tier](../checks/risk-tier.md): `codeint impact <paths...>` and `codeint impact --changed <base>` compute the transitive reverse-dependency blast radius across production, test, and workspace dependents; built-in SQL hazard rules (`drop`, `truncate`, `delete-without-filter`, `update-without-filter`, `grant-or-revoke`) also surface destructive SQL diff signals on `.sql` files.
+- [file-size](../checks/file-size.md): set `file_size.max_source_lines` in the configuration file, run `codeint init --adopt` to baseline existing oversized files, and gate with `codeint diff <base>`; per-file Regression checks fail a change that grows any oversized file or adds a new one.
 - [no-dead-code](../checks/no-dead-code.md): `codeint check` and `codeint diff <base>` detect unreachable orphan files and unused, unlisted, or dev-in-production dependencies.
   Pair `codeint` with a language reachability tool when the Project also checks dead symbols inside live files.
 - Static SQL AST checks on `.sql` files: the built-in `sql` plugin parses `.sql` files across generic SQL, `postgresql`, `mysql` (covering MariaDB), `sqlite`, and `duckdb`, enforcing 32 AST-only hazard rules (including 5 schema-backed rules built automatically from repository SQL files without a live database).

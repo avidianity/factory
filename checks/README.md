@@ -62,6 +62,7 @@ When a batteries-included framework or library supersedes contradicting Kit conv
 | [dependency-pinning](./dependency-pinning.md) | The Project has dependencies |
 | [behavior-has-test](./behavior-has-test.md) | The Project has application code |
 | [test-scope](./test-scope.md) | The Project has application code |
+| [file-size](./file-size.md) | The Project has application code |
 | [no-suppressions](./no-suppressions.md) | The Project has a linter or type checker |
 | [migration-history](./migration-history.md) | The Project has SQL migrations not superseded by a batteries-included framework's native migration workflow |
 | [migration-apply](./migration-apply.md) | The Project has SQL migrations not superseded by a batteries-included framework's native migration workflow |

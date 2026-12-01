@@ -19,19 +19,23 @@ Inputs: the task contract, the diff, and the Evidence bundle.
 4. Look for changes that weaken checks: deleted or skipped tests, changed expected
    values, suppressions, raised timeouts, or CI edits.
 5. Look for scope creep: files changed outside the task's allowed paths, or
-   unrequested refactors and cleanups bundled into the diff.
-6. For a user-visible change, check that the evidence includes the stored effect,
+   unrequested refactors and cleanups bundled into the diff. A separate
+   no-behavior-change commit that extracts the concern the task touches out of
+   an oversized or mixed file is required, not scope creep.
+6. Look for new code placed in a file that holds a different concern, or a new
+   file that mixes models, state, parsing, helpers, and views.
+7. For a user-visible change, check that the evidence includes the stored effect,
    not only a screenshot, and that it comes from this revision.
-7. Reject low-value or out-of-scope tests: automated tests for declarative tool
+8. Reject low-value or out-of-scope tests: automated tests for declarative tool
    configs, low-risk helper scripts, constants, generated files, or
    tautologies that mirror config values.
-8. When the diff changes public behavior, limits, or topology in a domain with
+9. When the diff changes public behavior, limits, or topology in a domain with
    HOW-TO.md, STATE.md, or MAP.md, check that those docs match the diff.
-9. When the diff changes SQL queries, schemas, migrations, or backfills, check
-   that applied migrations stay immutable, dynamic SQL is parameterized or
-   allow-listed, compatibility and recovery limits are stated, and query
-   contracts have real-engine or schema-backed proof rather than handwritten
-   type assertions.
+10. When the diff changes SQL queries, schemas, migrations, or backfills, check
+    that applied migrations stay immutable, dynamic SQL is parameterized or
+    allow-listed, compatibility and recovery limits are stated, and query
+    contracts have real-engine or schema-backed proof rather than handwritten
+    type assertions.
 
 Verdict: PASS, FAIL, or INCONCLUSIVE.
 For FAIL, list each finding with file, line, and a concrete failing scenario.

@@ -115,6 +115,7 @@ The plan lists:
 - Each conflict and the Owner's answer.
 - Each label that Bootstrap will create in the tracker.
 - For an existing Project, one `cleanup` issue per module that holds bare comments, dead code, or in-module duplicate code when those Earned checks are adopted.
+- For an existing Project, one `cleanup` issue per module that holds source files over the [file-size](./checks/file-size.md) budget, listing each file and the concerns to split out.
 
 Get the Owner's approval of the plan before Step 5.
 
