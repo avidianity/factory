@@ -11,6 +11,7 @@ Extra reading and speculative exploration bloat session context, raise cost, and
 - Use narrow searches (exact paths, symbols, or folders) instead of broad repository scans.
 - Stop searching as soon as you have enough evidence to act safely.
 - Execute only the requested scope; never add unrequested refactors, cleanups, or "above and beyond" edits.
+  The one exception is the extraction that [one concern per file](#mandatory-one-concern-per-file) requires before you add code to an oversized or mixed file.
 - Do not audit unrelated files for extra problems.
 - When you directly encounter a real bug, security risk, or broken invariant while doing the task, do not fix it inline and do not derail the task.
   Finish the requested task cleanly and flag the finding in one short line at the end (file, line, and symptom) so the Owner decides whether to act.
@@ -113,6 +114,32 @@ The allow-list covers lines that a tool reads (a shebang, a required license hea
 `code-review` checks that each new tagged constraint comment captures a real technical constraint that names, types, or tests cannot express.
 The check scans only the lines that a change adds.
 Existing comments go through their cleanup issue.
+
+## Mandatory: one concern per file
+
+Each source file holds one concern, so a reader understands it without scrolling past unrelated code.
+A file that mixes models, state, parsing, helpers, and views hides each of them, even when the code inside is well structured.
+
+- Give each kind of code its own file: data models and types, state and controllers, services and I/O adapters, parsing and serialization, pure helpers and formatters, and each view, screen, or component.
+- Give each class, component, widget, and controller its own file, named after it.
+  This includes private helper components and dialogs that one screen uses.
+- Keep a small private function or constant in a file only when that file's main unit is its only user.
+- Group files by feature first, then by kind inside the feature, for example `<feature>/models/`, `<feature>/state/`, and `<feature>/widgets/`.
+  Put code that several features share in a shared folder of the same shape.
+- When the language makes a name private to its file, widen that unit's visibility to its folder or package instead of keeping it in the file.
+  Do not use text-include features that split one unit across several files; each file must stand alone.
+- Keep each application source file under 300 source lines.
+  The budget is a signal, not the goal: a 200-line file that mixes three concerns still breaks this rule.
+  The Project changes the budget only by an ADR.
+- When a task must add code to a file that is over budget or mixes concerns, first extract the concern you touch into its own file.
+  Make that extraction a separate commit with no behavior change, then make the task's change.
+  This extraction is part of the task, not an unrequested refactor; extract only what the task touches.
+- Test files mirror the source file they test.
+  Generated files, database migrations, and frozen schemas are exempt.
+- A batteries-included framework's own layout wins where it defines one; see [stack-convention conflicts](#mandatory-stack-convention-conflicts).
+
+The check spec [file-size](../../checks/file-size.md) enforces the line budget.
+`code-review` enforces one concern per file on the Standards axis.
 
 ## Default: design
 
