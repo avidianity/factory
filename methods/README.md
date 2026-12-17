@@ -1,14 +1,24 @@
-# Methods
+# Specialist guidance
 
-Methods are reference pages.
-They explain why the Kit's rules hold, and give deeper techniques for when a Project needs them.
-A Project does not copy them; task pages link here.
+Start with the [project recipes](../templates/docs/recipes.md).
+Use a guide below when the work calls for it.
+Adopt only the relevant parts and record the actual local commands, ownership, and boundaries.
+A link to a guide grants no new permissions.
 
-| Page | Read it when |
-| ---- | ------------ |
-| [trust-layers.md](./trust-layers.md) | You decide where a rule should live, or whether a new check is worth it |
-| [testing-by-defect-class.md](./testing-by-defect-class.md) | You choose which kind of test to write |
-| [formal-methods.md](./formal-methods.md) | A state machine or concurrency bug may need more than tests |
-| [failure-injection.md](./failure-injection.md) | You plan adversarial tests for a risk area |
-| [threat-model.md](./threat-model.md) | You add a tool, a permission, or an automation for agents |
-| [review-prompts.md](./review-prompts.md) | You start an Independent reviewer or an adversarial review |
+| When | Guide |
+| --- | --- |
+| Keep code boundaries clear as the project grows | [Engineering](engineering.md) |
+| Change queries, isolation, schema, or data | [SQL](sql.md) |
+| Verify a running workflow or compare a reference | [Runtime verification](verification.md) |
+| Change a hot path or cross an unsafe boundary | [Performance and safety](performance.md) |
+| Choose the smallest reliable safeguard | [Trust layers](trust-layers.md) |
+| Choose a test for a failure mode | [Testing by defect class](testing-by-defect-class.md) |
+| Explore concurrency or state transitions | [Formal methods](formal-methods.md) |
+| Exercise failure and recovery | [Failure injection](failure-injection.md) |
+| Protect review, CI, and merges | [Delivery](delivery.md) |
+| Add agent permissions or tools | [Threat model](threat-model.md) |
+| Coordinate several workers | [Parallel work](parallel.md) |
+| Challenge a proposed change or rule | [Review prompts](review-prompts.md) |
+
+For an existing v0 installation, keep its adopted controls during [upgrade](../UPGRADE.md).
+The [original check specifications](https://github.com/avidianity/factory/tree/v0.10.0/checks) and [fleet guides](https://github.com/avidianity/factory/tree/v0.10.0/fleet) remain available at the v0 tag.

@@ -1,17 +1,12 @@
 ---
 name: upgrade
-description: Move a Project to a newer Kit version. Diff the Kit, plan each change, keep decisions the Project already recorded, and hand over a pull request.
+description: Upgrade an existing Factory project when the owner requests a new kit revision.
 disable-model-invocation: true
-argument-hint: The target Kit version, if not the latest
 ---
 
-# upgrade
+# Upgrade
 
-Read `UPGRADE.md` in the Kit and follow it from step 1 to the end.
-
-Rules while you run it:
-
-- Ask the Owner one question per message.
-- Change nothing until the Owner approves the upgrade plan.
-- Keep every choice that the Project recorded in an ADR, unless the Owner decides otherwise.
-- Done means the Owner has the upgrade pull request, or a list of what blocks it.
+Read [Upgrade](../../UPGRADE.md) at the target Factory revision.
+Compare the installed revision, local changes, and target before proposing a plan.
+Preserve owner decisions and active checks.
+Verify the migration before recording the new revision.

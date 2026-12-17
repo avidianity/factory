@@ -22,7 +22,7 @@ From most trusted to least trusted:
    Necessary for intent and policy, and the easiest layer for an agent to miss.
 
 Put each rule at the highest layer in this list that can decide it.
-[core/agents/corrections.md](../core/agents/corrections.md#mandatory-decision-order) turns this into an order of questions.
+The [correction skill](../skills/correction/SKILL.md) applies this order to repeated failures.
 
 ## Principles
 
