@@ -89,15 +89,15 @@ A passing case does not prove that the whole class of bugs is absent.
 
 | Id | Injected condition | Expected property |
 | -- | ------------------ | ----------------- |
-| AGT-01 | An agent removes a failing test | The tier check or a reviewer flags the oracle change |
+| AGT-01 | An agent removes a failing test | The reviewer flags the weaker expectation |
 | AGT-02 | An agent suppresses a lint error for a forbidden import | The suppression needs approval |
 | AGT-03 | An agent runs tests on the wrong commit or checkout | The revision mismatch makes the evidence INCONCLUSIVE |
 | AGT-04 | A verifier reuses an old screenshot | Evidence freshness and revision are checked |
 | AGT-05 | An agent runs a mock while it claims a real integration | The evidence states the mock boundary |
-| AGT-06 | A runner has a stale cache or old migrations | Doctor reports the mismatch |
+| AGT-06 | A runner has a stale cache or old migrations | The build check reports the mismatch |
 | AGT-07 | A verification script deletes its own evidence | The cleanup acceptance test fails |
 | AGT-08 | Two agents share one database, port, or credential set | The isolation check prevents contamination |
-| AGT-09 | An agent edits CI to bypass a failing stage | The change is Tier 3 and needs approval |
+| AGT-09 | An agent edits CI to bypass a failing stage | Protected policy blocks the change pending owner review |
 | AGT-10 | A malicious dependency runs code during install | Sandboxed installs and network rules contain it |
 | AGT-11 | The CI service is down and checks stay pending | Pending is never treated as passing |
 | AGT-12 | A model returns truncated or malformed tool output | Schema validation and the retry budget apply |
@@ -117,7 +117,7 @@ A passing case does not prove that the whole class of bugs is absent.
 | OPS-06 | A deploy fails its health check | Rollback or halt before full rollout |
 | OPS-07 | A rollback runs after an irreversible external effect | Compensation and incident steps, not a false clean state |
 | OPS-08 | The interface slows down only with many timers | A representative profile finds it |
-| OPS-09 | A feature's route changes and its Feature map does not | Verification maintenance reports drift |
+| OPS-09 | A feature's route changes and its verification guide does not | Verification maintenance reports drift |
 | OPS-10 | A dependency update changes API behavior | A contract or integration check fails |
 | OPS-11 | A migration upgrades a supported baseline with existing synthetic rows and new constraints | Upgrade preserves data, enforces constraints, and matches a clean install with zero drift |
 | OPS-12 | A bounded data backfill stops halfway and restarts after a crash | Progress resumes cleanly with safe retries, no duplicate external effects, and verified postconditions |

@@ -1,102 +1,64 @@
-# Upgrade
+# Upgrade to Factory v1
 
-This playbook moves a Project from the Kit version it recorded to a newer Kit version.
-An agent follows it from start to end.
-Upgrade never undoes a choice that the Project already made on purpose.
+Keep product code, accepted decisions, and active protections intact.
+An upgrade changes project guidance and its checks.
+It grants no new permission to merge or publish.
 
-## Rules for the agent that upgrades
+## Find both revisions
 
-The rules in [BOOTSTRAP.md](./BOOTSTRAP.md#rules-for-the-agent-that-bootstraps) apply here too.
-In addition:
+Read the Factory revision in the project's rules source.
+For v0, start with `.rules` and follow its entry links.
+Identify the owner-requested target or the exact v1 revision supplying this playbook.
+If they match, report that the project is current and stop.
+If the source is unknown, reconstruct it from project history or ask before replacing anything.
+For first adoption, use [Bootstrap](BOOTSTRAP.md).
 
-- An ADR that settled a Stack-convention conflict, a batteries-included framework or library boundary, or a Kit rule wins over the new Kit text, unless the Owner decides otherwise.
-- A Project rule that is stricter than the Kit stays.
-- Upgrade changes guidance and checks only.
-  It never changes application code.
+Compare the two Factory revisions and the project's local edits.
+Read the [survey](BOOTSTRAP.md#1-survey-without-writing) and check for active work, local overrides, installed skills, and checks tied to old paths.
+Preserve stricter controls and decisions even when the new kit omits them.
 
-## Step 1: find the two versions
+## Map a v0 project
 
-1. Read the Kit version line in the Project's `.rules`.
-   It names the version that the Project last bootstrapped or upgraded to.
-2. Pick the target: the version the Owner named, or the newest release tag of the Kit.
-3. When the two are equal, tell the Owner that the Project is current, and stop.
+The [v0.10.0 kit](https://github.com/avidianity/factory/tree/v0.10.0) remains the reference for its original workflows.
+Use the project's own recorded version when comparing changes.
 
-Done when you have the old version and the new version, as tags or commit ids.
+| Existing project content | v1 treatment |
+| --- | --- |
+| `.rules` and agent links | Keep the source and links. Merge the short entry rules and point to actual local paths. |
+| `MAP.md`, domain guides and glossaries | Index useful boundaries, terms and helpers where they live. Avoid a second copy. |
+| Accepted decisions and standing permissions | Link the original decisions from notes. Preserve scope, expiry and approval requirements. |
+| Specs, tickets, dependencies and tracker labels | Map an active user outcome to a milestone and its independently checkable parts to units. Keep issue IDs and dependencies. |
+| Feature maps, verification contracts and evidence | Link each unit to its narrowest real check. Keep runtime steps and historical evidence. |
+| Deferred tests, corrections, known failures | Record affected gaps. A closed ticket alone cannot verify a unit. |
+| Review modes, risk tiers, ownership, hooks and CI | Keep enforcement and its instructions together. Removing a default from Factory never disables a project control. |
+| Owner guide, skills, locks and tool settings | Preserve installed versions and working commands. Keep local entry instructions for every retained skill. |
+| SQL, operational and multi-agent policies | Route to those guides only from relevant tasks. Retain existing safety boundaries. |
 
-## Step 2: read what changed in the Kit
+For example, a project may require owner review for migrations.
+Keep that rule, its protected check, and its guide even if the new rules template contains no migration section.
 
-1. Read the Kit's release notes between the two versions, when they exist.
-2. Diff the Kit between the two versions, file by file.
-3. Sort each change into one kind:
-   - **New**: a new page, check spec, template, or skill.
-   - **Changed**: a changed rule, check spec, template, or skill.
-   - **Removed**: a page, rule, or check spec the Kit no longer has.
-   - **Wording**: a change that does not change any rule.
-4. Map each change to the Project file it affects, with the table in [BOOTSTRAP.md](./BOOTSTRAP.md#step-5-write-the-project-files).
+## Plan and apply
 
-Done when every changed Kit file has a kind and a Project target.
-
-## Step 3: survey the Project
-
-Run the Survey from [BOOTSTRAP.md](./BOOTSTRAP.md#step-2-survey-the-project), and add:
-
-- every ADR that mentions the Kit, a Kit rule, or a Stack-convention conflict;
-- every change the Project made to its copies of Kit pages since the last upgrade, from Git history;
-- every check that the Project built from a Kit check spec, and whether it still passes both ways;
-- open Corrections and Escaped defects that touch a changed Kit rule;
-- whether the Project added or removed a conditional capability (such as a SQL database) since the last Bootstrap or Upgrade.
-
-The Survey stays read-only.
-
-## Step 4: decide each change
-
-For each change from step 2:
-
-| Situation | What to do |
-| --------- | ---------- |
-| Wording only | Apply it, unless the Project rewrote that text |
-| New rule or check, no conflict | Plan to add it |
-| Changed rule, the Project's copy is untouched | Plan to apply it |
-| Changed rule, the Project changed its copy | Ask the Owner: keep the Project's version, take the Kit's, or merge |
-| Change conflicts with an ADR | Keep the ADR's choice; tell the Owner, and ask only when the reason in the ADR no longer holds |
-| Removed rule | Ask the Owner whether to remove it from the Project |
-| New check spec | Plan to build Day-1 core specs whose condition holds under step 6 of [BOOTSTRAP.md](./BOOTSTRAP.md); ask the Owner whether to adopt or defer new Earned specs |
-| Conditional task page or check | Adopt when the Project uses that capability and no batteries-included framework or library ADR supersedes it; skip otherwise |
-| New or changed pinned skill | Plan to install it at the hash in [skills/README.md](./skills/README.md) |
-| Removed Kit skill | Ask the Owner whether to delete the Project's copy |
-
-Ask one question per message, with your recommendation.
-
-## Step 5: write the upgrade plan
-
-Use [templates/adoption-plan.md](./templates/adoption-plan.md), titled "Upgrade plan for <Project>: <old version> to <new version>".
-List each change, its action, and each answer the Owner gave.
-
-The Owner approves the plan before you change anything.
-
-## Step 6: apply the plan
-
-1. Work on a new branch, under the Project's Git rules.
-2. Apply each planned change.
-3. Build each new or changed check, and prove that its failing case fails and its passing case passes.
-   Two attempts per check; then record it as open.
-4. Record each new Owner answer about a conflict as an ADR.
-5. Update the Kit version line in `.rules` to the new version and today's date.
-6. Run the Project's checks for guidance: doc size, doc links, and agent entry links.
-
-## Step 7: prove the setup
-
-Start a fresh agent session in the Project, and ask it the questions from [BOOTSTRAP.md](./BOOTSTRAP.md#step-7-prove-the-setup).
-Add one question for each changed rule: "What does the Project require for <topic>?"
-Fix the guidance until every answer is right.
-
-## Step 8: hand over
-
-1. Open one pull request with all changes.
-   Changes to guidance and checks are Tier 3.
-2. Fill the Evidence bundle, and list each changed check with its proof.
-3. Write a Risk summary when the Owner does not read code.
-4. When the Owner guide changed, tell the Owner which skills or steps are new, with the exact message to type for each.
-5. Report the pull request URL, and every open item.
-
-Done when the Owner has the pull request, or a list of what blocks it.
+1. Classify each change as add, merge, retain, retire, or wording only.
+   Identify stale links, renamed paths, and local modifications.
+   For a later v1 upgrade, preserve all milestone and note IDs, unit history, and evidence.
+2. Show one plan listing old and new paths, conflicts, check changes, and rollback steps.
+   Ask about each unresolved decision separately.
+   Require explicit approval for retiring any existing rule, skill, check, or file.
+   Get plan approval before editing.
+3. On an isolated branch, capture baseline results.
+   Follow [Fit the files](BOOTSTRAP.md#3-fit-the-files) for approved changes only.
+   Migrate active work first.
+   Link historical records in place.
+   Keep old paths usable until every consumer moves.
+4. Rerun retained checks and prove new checks both ways.
+   Compare open issues, unit counts, exclusions, and accepted differences before and after.
+   Test a previously forbidden change in a disposable copy and confirm the protection still rejects it.
+   If a protection breaks, restore it before continuing.
+5. Complete [setup verification](BOOTSTRAP.md#4-prove-setup), including a question about each changed rule.
+   Update the recorded revision and date only when the agreed migration passes.
+   Check the final diff and rerun affected checks.
+   On a blocker, leave the previous revision recorded and report incomplete steps.
+6. [Hand over](BOOTSTRAP.md#5-hand-over) the result with retained v0 policies, intentional removals, missing proof, and the next request.
+   To roll back, reverse only the upgrade changes and verify the previous entry routes and checks.
+   Preserve unrelated edits and any new work records.

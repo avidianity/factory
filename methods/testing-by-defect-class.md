@@ -15,7 +15,7 @@ Choose a test by the kind of defect it must catch, not by fashion.
 | Wrong result in the user interface | Runtime verification with a browser driver | Wrong role, failed request, stale cache | Broader generated journeys |
 | Hidden branch bug | Targeted mutation testing | Flip a comparison, a negation, a default, or remove a validation | Stronger behavior assertions |
 | Unknown input edge | Property-based testing | Generated text, sizes, orders, dates, and numbers | A formal property for a costly invariant |
-| Interface state explosion | Exploration guided by Feature maps | Navigation permutations and invalid transitions | A model-based interface harness |
+| Interface state explosion | Exploration guided by user journeys | Navigation permutations and invalid transitions | A model-based interface harness |
 | Performance | Profiling and benchmark replay | Cold and warm runs, load, release build, data volume | A long-running performance suite |
 | Prompt injection | A test with untrusted content | A hostile file or tool result tells the agent to leak data | Tool restrictions at the policy level |
 | Configuration or deployment | Canary release, smoke tests, rollback rehearsal | A missing setting, a stale migration, a failed provider | Release verification and alerts |
@@ -27,11 +27,11 @@ Choose a test by the kind of defect it must catch, not by fashion.
 ## When no automated test is the right tool
 
 Not every file in a repository earns an automated test.
-Adding tests for files that a lower layer already checks slows down every Feedback loop and adds maintenance drag without catching product bugs.
+Adding tests for files that a lower layer already checks slows down every feedback loop and adds maintenance drag without catching product bugs.
 
 - **Declarative tool and build configs** (linter, formatter, commit-message, compiler, bundler, database-tool, and container configs): run the tool or type checker; never commit unit tests that mirror config values.
 - **Low-risk developer and repository scripts** (such as local setup helpers or formatting wrappers): verify by running the script when it changes.
-  Base exceptions on risk, never on change frequency: deployment, backup, data-migration, and custom policy check scripts earn targeted tests or rehearsals in a separate non-application test path triggered when those scripts, their configuration, or lockfile dependencies change; see [test-scope](../checks/test-scope.md).
+  Test deployment, backup, migration, and policy scripts separately when they or their dependencies change.
 - **Type-only files, constants, generated files, and thin wiring**: let the type system, compiler, and real boundary tests cover them.
 
 Apply the same boundary to coverage, complexity-coverage, and mutation tools: collect only an explicit allow-list of application behavior paths and exclude configs, scripts, generated files, migrations, type-only files, thin entry points, and test helpers.
@@ -88,7 +88,7 @@ Fix random seeds, keep each minimized counterexample as a fixed test, and replay
 ## Interface verification beyond a screenshot
 
 A golden path can pass while loading, empty, error, unauthorized, retry, and large-data states are broken.
-For each feature, keep the evidence that [core/agents/verification.md](../core/agents/verification.md#mandatory-evidence-for-a-user-visible-change) lists.
+Keep [runtime evidence](verification.md) for the user journey and its stored result.
 
 ## Checks that are hard to game
 
@@ -107,5 +107,6 @@ Watch for:
 - muting error logs so that alerts stay quiet;
 - passing on agent agreement or a generated review summary alone.
 
-Defenses: protected acceptance fixtures, protected CI definitions, explicit approval to change a test oracle, evidence tied to the exact revision, and an Independent reviewer for Tier 2 and above.
-The check spec [test-oracle-guard](../checks/test-oracle-guard.md) raises the Tier of changes that weaken checks.
+Protect acceptance fixtures and CI definitions.
+Require approval to weaken expectations and tie evidence to the exact revision.
+See [delivery protections](delivery.md).

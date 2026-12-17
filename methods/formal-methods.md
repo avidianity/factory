@@ -14,7 +14,7 @@ Prompt for a repository audit:
 Find implicit state machines in this repository.
 Look for status fields, combinations of booleans, timeout and retry flags,
 workflow updates, webhooks, events, job handlers, routes, and database updates.
-For each one: derive states and transitions from the code, citing files and lines;
+For each one: derive states and transitions from the code, citing paths and symbols;
 find impossible, ambiguous, and unhandled states; list side effects;
 show guards and their authorization or tenant dependencies; draw it;
 and propose the smallest executable negative test before any library or framework.
@@ -40,7 +40,7 @@ Start from the real states and the bugs you have seen.
 ## The order of work
 
 1. Extract the real state variables and transitions, including external events and retries.
-2. Settle the intended behavior with the Owner.
+2. Settle the intended behavior with the owner.
 3. List invariants:
    - safety: something bad never happens;
    - liveness: something good eventually happens, under stated assumptions;

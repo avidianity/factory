@@ -1,17 +1,24 @@
-# Templates
+# Project files
 
-Copy a template, then replace every placeholder in angle brackets.
+Use [Bootstrap](../BOOTSTRAP.md) to fit these files to a project.
+This index stays in Factory.
+Paths below are defaults.
+Change all references together when the project already has a home for a fact.
 
-| Template | Use it for |
-| -------- | ---------- |
-| [task-contract.md](./task-contract.md) | A task that an agent does alone, in an issue or a Brief |
-| [correction.md](./correction.md) | A repeated agent mistake that needs a check |
-| [adr.md](./adr.md) | A decision that is hard to reverse |
-| [glossary.md](./glossary.md) | A domain glossary |
-| [how-to.md](./how-to.md) | A domain's current call contract or topic-guide index |
-| [state.md](./state.md) | Current state of a domain (what is live, active limits, integrations) |
-| [map.md](./map.md) | System-wide ownership, topology, boundaries, and domain index |
-| [feature-map.md](./feature-map.md) | Runtime verification of one user-visible feature |
-| [pr-evidence.md](./pr-evidence.md) | The Evidence bundle in a pull request body |
-| [risk-summary.md](./risk-summary.md) | A plain-language approval request for the Owner |
-| [adoption-plan.md](./adoption-plan.md) | The plan that Bootstrap shows the Owner |
+| Source | Project destination | Contents |
+| --- | --- | --- |
+| [rules.md](rules.md) | `AGENTS.md` or the established rules source | Priorities, boundaries, first steps, Factory revision |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | `ARCHITECTURE.md` | One end-to-end path, ownership and invariants |
+| [GLOSSARY.md](GLOSSARY.md) | `GLOSSARY.md` | Shared words and project terms |
+| [docs/README.md](docs/README.md) | `docs/README.md` | Area guides, existing helpers, commands |
+| [docs/recipes.md](docs/recipes.md) | `docs/recipes.md` | Start work, close gaps, prove behavior, deliver |
+| [work/ledger.md](work/ledger.md) | `work/ledger.md` | Open milestones |
+| [work/done.md](work/done.md) | `work/done.md` | Closed milestones and workflow evidence |
+| [work/units/product.md](work/units/product.md) | `work/units/<area>.md` | One row per unit, grouped by area |
+| [work/notes.md](work/notes.md) | `work/notes.md` | Decisions and findings by stable ID |
+
+Replace fields in braces with facts.
+Delete unused instructions, examples, and rows.
+Keep the ledger table headers even when no work exists.
+Add area guides only when they answer a real question.
+Use [the example](../examples/README.md) to check the shape of a populated ledger.

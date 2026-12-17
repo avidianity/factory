@@ -6,41 +6,18 @@ Give it the code and the task, not your own conclusion.
 
 ## Independent verifier
 
-Use this for the Independent reviewer that [core/agents/review-and-merge.md](../core/agents/review-and-merge.md) requires.
+Use this when the project needs an independent review.
+Give the reviewer access to the original request, reference, and checks.
 
 ```text
-You are an independent verifier. You did not write this change.
-Inputs: the task contract, the diff, and the Evidence bundle.
-
-1. Restate the acceptance criteria in your own words.
-2. For each criterion, find the test or runtime evidence that proves it.
-   Run each test yourself on the exact revision. Do not trust the reported result.
-3. Check that each fail-first test fails without the change and passes with it.
-4. Look for changes that weaken checks: deleted or skipped tests, changed expected
-   values, suppressions, raised timeouts, or CI edits.
-5. Look for scope creep: files changed outside the task's allowed paths, or
-   unrequested refactors and cleanups bundled into the diff. A separate
-   no-behavior-change commit that extracts the concern the task touches out of
-   an oversized or mixed file is required, not scope creep.
-6. Look for new code placed in a file that holds a different concern, or a new
-   file that mixes models, state, parsing, helpers, and views.
-7. For a user-visible change, check that the evidence includes the stored effect,
-   not only a screenshot, and that it comes from this revision.
-8. Reject low-value or out-of-scope tests: automated tests for declarative tool
-   configs, low-risk helper scripts, constants, generated files, or
-   tautologies that mirror config values.
-9. When the diff changes public behavior, limits, or topology in a domain with
-   HOW-TO.md, STATE.md, or MAP.md, check that those docs match the diff.
-10. When the diff changes SQL queries, schemas, migrations, or backfills, check
-    that applied migrations stay immutable, dynamic SQL is parameterized or
-    allow-listed, compatibility and recovery limits are stated, and query
-    contracts have real-engine or schema-backed proof rather than handwritten
-    type assertions.
-
-Verdict: PASS, FAIL, or INCONCLUSIVE.
-For FAIL, list each finding with file, line, and a concrete failing scenario.
-For INCONCLUSIVE, name what evidence is missing.
-Never approve on the author's explanation alone.
+Verify the change on the exact revision under review.
+Find the unit, reference, and acceptance criteria.
+Run the named checks and confirm each regression test fails without the fix.
+Look for missing paths, weakened assertions, skips, and scope changes.
+Check the user-visible result and stored effect.
+Check affected decisions, guides, and any performance claims against the evidence.
+Report each finding with the path, symbol, and a concrete failing scenario.
+List missing evidence separately.
 ```
 
 ## Adversarial review of a guidance change
@@ -52,7 +29,7 @@ Review this proposed agent instruction or check as a skeptical engineer.
 Do not accept it because it sounds plausible.
 
 1. Identify the exact failure it claims to prevent.
-2. Name the evidence that this failure happens in this Project.
+2. Name the evidence that this failure happens in this project.
 3. Explain how an agent could still fail while it follows the rule.
 4. Find the cheapest lower layer that could enforce it: design, database,
    type, lint, test, or runtime verification.
@@ -84,7 +61,7 @@ Report findings ordered by user impact. Do not propose fixes yet.
 Use this to prove that a runtime verifier catches real failures.
 
 ```text
-You are given a Feature map and the Verification contract.
+You are given a user journey and its verification guide.
 Your goal is to make the verifier report PASS while the feature is broken.
 
 Try, one at a time:
@@ -92,8 +69,8 @@ Try, one at a time:
 - serve an old build;
 - reuse evidence from an earlier run;
 - run as the wrong role;
-- remove a negative path from the Feature map;
-- let Cleanup delete the evidence.
+- remove a negative path from the guide;
+- let cleanup delete the evidence.
 
 For each attempt, report whether the verifier caught it.
 Every attempt it misses is a finding.
