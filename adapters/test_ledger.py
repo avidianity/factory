@@ -91,6 +91,41 @@ class LedgerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "M1: milestone has no units"):
                 check(work)
 
+    def test_nested_unit_can_block_closure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            shutil.copytree(ROOT / "examples/work", work)
+            area = work / "units/checkout"
+            area.mkdir()
+            path = area / "retries.md"
+            header = (ROOT / "templates/work/units/product.md").read_text(encoding="utf-8")
+            path.write_text(
+                header + "| checkout/offline | M1 | partial | duplicate | retry_offline | - |\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "M1: done needs"):
+                check(work)
+            path.write_text(
+                header + "| checkout/offline | M1 | verified | - | PASS retry_offline | - |\n",
+                encoding="utf-8",
+            )
+            check(work)
+
+    def test_sample_heading_cannot_authorize_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            shutil.copytree(ROOT / "examples/work", work)
+            path = work / "notes.md"
+            notes = path.read_text(encoding="utf-8")
+            for fence in ("```", "~~~~"):
+                with self.subTest(fence=fence):
+                    sample = f"{fence}text\n## N2 Example\nSample decision\n{fence}\n"
+                    path.write_text(notes + sample, encoding="utf-8")
+                    check(work)
+                    path.write_text(notes.replace("## N2 ", "## N4 ") + sample, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "unknown note N2"):
+                        check(work)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,6 +22,8 @@ Keep the check separate from application tests.
 Run it when records or the checker change, locally and in CI where available.
 
 Each table file contains a title, a blank line, the exact header and separator from the template, then data rows.
+The checker reads all Markdown tables under `units/`, including those in subfolders.
+It ignores fenced code samples when looking up note headings and explanations.
 Use `M1`, `M2` and so on for milestones and `N1`, `N2` and so on for notes.
 Start check cells for verified units and done milestones with `PASS` followed by the check name and result.
 The checker exits unsuccessfully on the first contradiction.

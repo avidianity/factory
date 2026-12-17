@@ -30,9 +30,24 @@ def table(path, columns):
             yield location, cells
 
 
+def outside_code_blocks(text):
+    fence = None
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*[ \t]*", line):
+                fence = None
+            continue
+        opening = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening.group(1)
+        else:
+            yield line
+
+
 def note_ids(path):
     ids = set()
-    sections = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.MULTILINE)
+    prose = "\n".join(outside_code_blocks(path.read_text(encoding="utf-8")))
+    sections = re.split(r"^## ", prose, flags=re.MULTILINE)
     for section in sections[1:]:
         heading, _, body = section.partition("\n")
         note, _, title = heading.partition(" ")
@@ -66,7 +81,7 @@ def check(root):
             milestones[key] = status
             members[key] = set()
 
-    files = sorted((root / "units").glob("*.md"))
+    files = sorted((root / "units").rglob("*.md"))
     if not files:
         raise ValueError(f"{root}: expected at least one units/*.md table")
     units = set()

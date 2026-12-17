@@ -38,3 +38,6 @@ The agent removes the gap in [orders](work/units/orders.md) and moves M1 to [clo
 The agent leaves M2 in [open milestones](work/ledger.md).
 Its [export units](work/units/exports.md) still need proof.
 If the retry bug returns, move M1 back and restore the gap on the same unit.
+An open gap in a nested table such as `work/units/checkout/retries.md` also blocks M1.
+The email exclusion in M2 depends on [N2](work/notes.md#n2-download-only).
+A sample heading inside a code block cannot supply that decision.

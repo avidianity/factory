@@ -86,9 +86,11 @@ Use plain IDs without formatting.
 - `work/units/<area>.md` holds one row per unit.
   Give each a stable, unique name such as `orders/retry` and one milestone ID.
   Keep unit rows in place after closure.
-  Group by area as needed.
+  Group by area as needed, including subfolders under `work/units/`.
+  Keep every Markdown file in that tree a unit table.
 - `work/notes.md` records decisions, tradeoffs, measurements, and traps.
   Reference a heading like `## N1 Retry window` with `N1` in the Note cell.
+  Write the heading and explanation outside fenced code blocks.
   Include who decided, why, and the exact scope of any accepted difference.
 - `work/done.md` holds only `done` milestones.
   Move the row here in the closing change after every unit resolves and the whole-workflow check passes.
