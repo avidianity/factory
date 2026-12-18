@@ -9,6 +9,8 @@ Use these words consistently in tests, reports, and decisions.
 - **Gap** means a specific difference from the reference or missing proof.
 - **Verified** means the named check passed on the change and no gap remains for that unit.
 - **Decision** means a choice the owner made or explicitly delegated.
+- **Policy** means the protected file mapping paths and ledger changes to risk tiers and required checks.
+- **Risk tier** means `routine`, `elevated`, or `critical`, derived from trusted policy and diff signals.
 
 ## Product terms
 

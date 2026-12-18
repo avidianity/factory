@@ -2,4 +2,4 @@
 
 | ID | Outcome | Done when | Status | Check |
 | --- | --- | --- | --- | --- |
-| M1 | Retry checkout | A lost response leaves one order | done | PASS checkout_lost_response with one receipt and one stored order |
+| M1 | Retry checkout | A lost response leaves one order | done | PASS checkout-lost-response: one receipt and one stored order |

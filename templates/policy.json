@@ -1,0 +1,170 @@
+{
+  "work_dir": "work",
+  "routine_paths": [
+    "README.md",
+    "docs/*.md",
+    "work/**"
+  ],
+  "rules": [
+    {
+      "pattern": "**/AGENTS.md",
+      "tier": "critical"
+    },
+    {
+      "pattern": "**/CLAUDE.md",
+      "tier": "critical"
+    },
+    {
+      "pattern": ".rules",
+      "tier": "critical"
+    },
+    {
+      "pattern": ".cursor/rules/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": ".github/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": ".gitmodules",
+      "tier": "critical"
+    },
+    {
+      "pattern": "**/CODEOWNERS",
+      "tier": "critical"
+    },
+    {
+      "pattern": "policy.json",
+      "tier": "critical"
+    },
+    {
+      "pattern": "docs/policy.md",
+      "tier": "critical"
+    },
+    {
+      "pattern": "checks/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": "tools/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": "scripts/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": "**/tests/**",
+      "tier": "critical"
+    },
+    {
+      "pattern": "src/auth/**",
+      "tier": "critical",
+      "checks": [
+        "boundary-tests"
+      ]
+    },
+    {
+      "pattern": "src/billing/**",
+      "tier": "critical",
+      "checks": [
+        "boundary-tests"
+      ]
+    },
+    {
+      "pattern": "src/tenancy/**",
+      "tier": "critical",
+      "checks": [
+        "boundary-tests"
+      ]
+    },
+    {
+      "pattern": "migrations/**",
+      "tier": "critical",
+      "checks": [
+        "migration-tests"
+      ]
+    },
+    {
+      "pattern": "**/package-lock.json",
+      "tier": "elevated"
+    },
+    {
+      "pattern": "**/pnpm-lock.yaml",
+      "tier": "elevated"
+    },
+    {
+      "pattern": "**/yarn.lock",
+      "tier": "elevated"
+    },
+    {
+      "pattern": "**/go.sum",
+      "tier": "elevated"
+    },
+    {
+      "pattern": "**/*.lock",
+      "tier": "elevated"
+    }
+  ],
+  "checks": [
+    {
+      "id": "secret-scan",
+      "tier": "routine",
+      "kind": "command",
+      "argv": [
+        "project-checks",
+        "secrets"
+      ],
+      "timeout_s": 60
+    },
+    {
+      "id": "static",
+      "tier": "elevated",
+      "kind": "command",
+      "argv": [
+        "project-checks",
+        "static"
+      ],
+      "timeout_s": 120
+    },
+    {
+      "id": "regression",
+      "tier": "elevated",
+      "kind": "junit",
+      "argv": [
+        "project-checks",
+        "tests",
+        "{report}"
+      ],
+      "timeout_s": 180,
+      "min_tests": 1
+    },
+    {
+      "id": "boundary-tests",
+      "tier": "critical",
+      "kind": "junit",
+      "argv": [
+        "project-checks",
+        "boundaries",
+        "{report}"
+      ],
+      "timeout_s": 300,
+      "min_tests": 1,
+      "trigger_only": true
+    },
+    {
+      "id": "migration-tests",
+      "tier": "critical",
+      "kind": "junit",
+      "argv": [
+        "project-checks",
+        "migrations",
+        "{report}"
+      ],
+      "timeout_s": 300,
+      "min_tests": 1,
+      "trigger_only": true
+    }
+  ]
+}

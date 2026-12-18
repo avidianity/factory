@@ -37,6 +37,11 @@ jobs:
               status=1
             fi
           done < <(find . -name '*.md' -not -path './.git/*' -print0)
+          rules_size=$(wc -c < templates/rules.md)
+          if [ "$rules_size" -ge 8000 ]; then
+            echo "::error file=templates/rules.md::templates/rules.md is $rules_size bytes; the entry budget is 8000."
+            status=1
+          fi
           exit $status
 
       - name: Check denied words
@@ -65,9 +70,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Check Factory, template and example ledgers
+      - name: Check Factory ledgers, gate, tests, and demo
         run: |
-          python3 adapters/ledger.py work
-          python3 adapters/ledger.py templates/work
-          python3 adapters/ledger.py examples/work
+          python3 -B adapters/ledger.py work
+          python3 -B adapters/ledger.py templates/work
+          python3 -B adapters/ledger.py examples/work
+          python3 -B adapters/ledger.py examples/project/work
+          python3 -B adapters/gate.py ledger work
+          python3 -B adapters/gate.py ledger templates/work
+          python3 -B adapters/gate.py ledger examples/work
+          python3 -B adapters/gate.py ledger examples/project/work
           python3 -B adapters/test_ledger.py
+          python3 -B adapters/test_gate.py
+          python3 -B examples/verify_demo.py

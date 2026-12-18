@@ -1,8 +1,8 @@
 # Specialist guidance
 
-Start with the [project recipes](../templates/docs/recipes.md).
-Use a guide below when the work calls for it.
-Adopt only the relevant parts and record the actual local commands, ownership, and boundaries.
+Start with the [project recipes](../templates/docs/recipes.md) and [delivery policy](../templates/docs/policy.md).
+Load a guide below only when the task triggers that boundary.
+Adopt only the relevant parts and record the actual local commands, ownership, and boundaries in the project's guide index.
 A link to a guide grants no new permissions.
 
 | When | Guide |
@@ -20,5 +20,5 @@ A link to a guide grants no new permissions.
 | Coordinate several workers | [Parallel work](parallel.md) |
 | Challenge a proposed change or rule | [Review prompts](review-prompts.md) |
 
-For an existing v0 installation, keep its adopted controls during [upgrade](../UPGRADE.md).
+For an existing v0 or v1 installation, keep its adopted controls during [upgrade](../UPGRADE.md).
 The [original check specifications](https://github.com/avidianity/factory/tree/v0.10.0/checks) and [fleet guides](https://github.com/avidianity/factory/tree/v0.10.0/fleet) remain available at the v0 tag.

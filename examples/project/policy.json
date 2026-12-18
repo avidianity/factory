@@ -1,0 +1,36 @@
+{
+  "work_dir": "work",
+  "routine_paths": [
+    "README.md",
+    "work/**"
+  ],
+  "rules": [
+    {
+      "pattern": "policy.json",
+      "tier": "critical"
+    },
+    {
+      "pattern": "tests/**",
+      "tier": "critical"
+    }
+  ],
+  "checks": [
+    {
+      "id": "orders-retry",
+      "tier": "routine",
+      "kind": "junit",
+      "argv": [
+        "python3",
+        "-B",
+        "tests/check_orders.py",
+        "{report}"
+      ],
+      "timeout_s": 10,
+      "min_tests": 2,
+      "required_cases": [
+        "orders::retry_same_key",
+        "orders::retry_other_account"
+      ]
+    }
+  ]
+}

@@ -1,21 +1,22 @@
 # Engineering boundaries
 
-Start with the project's architecture, language conventions, and existing helpers.
+Start with the project's architecture, native framework conventions, and existing helpers.
 Read installed versions, bundled documentation, official versioned documentation, and source before relying on an unfamiliar API.
 
 ## Keep changes local
 
-Keep one concern per file.
+Keep one concern per file and one clear owner per invariant.
 Separate parsing, state, storage, and presentation when they have independent reasons to change.
 Keep related files in the area that owns the behavior.
-Extract the part you are changing from a mixed file before expanding it.
-Verify behavior before and after the extraction.
+Extract the part you are changing from a mixed file before expanding it, with no-behavior-change proof, without forcing unrelated refactors.
 
-If the project uses a size check, count application source lines with a language-aware tool.
-Exclude comments, blank lines, tests, fixtures, migrations, generated files, and frozen contracts.
-The v0 default was 300 source lines.
-For files already over the limit, reject growth and allow reductions.
-Use the existing project limit unless the owner accepts a change.
+Use language-aware file-size, duplication, dead-code, and dependency checks where reliable tools exist.
+Prefer the native linter, compiler, or a supported analyzer such as `codeint`, verifying supported syntax and installed versions before relying on it.
+Never write brittle regex scanners for language semantics.
+Exclude comments, blank lines, tests, fixtures, migrations, generated files, and frozen contracts by documented policy.
+A suggested starting point for file size is 300 application source lines, not a universal law.
+For files already over the limit, use a regression ratchet that rejects growth and allows reductions rather than blocking the entire legacy repository.
+Keep the existing project limit unless the owner accepts a change.
 
 ## Reuse deliberately
 
@@ -24,8 +25,9 @@ Extend a shared helper only when callers need the same contract and failure sema
 Keep independent domains separate when sharing would force them to evolve together.
 Record common helpers by path and symbol in the guide index.
 
-Use the project's existing dependency mechanism.
-Check license, maintenance, security, runtime costs, and lockfile changes.
+Use lockfiles, pinned toolchains, and reproducible dependency installs.
+Check license, maintenance, security, transitive risk, and runtime costs before adding a package.
+Do not add a dependency for a trivial operation already supported by the stack.
 Read configuration at a defined boundary and fail clearly on invalid values.
 Preserve the cause of errors without exposing sensitive input.
 

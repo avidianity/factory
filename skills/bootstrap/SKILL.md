@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Set up a new or existing project with Factory v1 when the owner requests adoption.
+description: Set up a new or existing project with Factory v2 when the owner requests adoption.
 disable-model-invocation: true
 ---
 
